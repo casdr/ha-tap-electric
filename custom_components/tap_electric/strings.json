@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Log in to Tap Electric",
+        "description": "Tap sends a login code to the email address you use in the Tap app.",
+        "data": {
+          "email": "Email",
+          "app_key": "App key"
+        },
+        "data_description": {
+          "app_key": "The fixed key of the Tap app. See the README."
+        }
+      },
+      "code": {
+        "title": "Enter the login code",
+        "description": "Tap sent a code to {email}. It can take a minute.",
+        "data": {
+          "code": "Code"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in to Tap Electric again",
+        "description": "Tap no longer accepts the login of {email}. Submit to get a new code by email.",
+        "data": {
+          "app_key": "App key"
+        },
+        "data_description": {
+          "app_key": "The fixed key of the Tap app. See the README."
+        }
+      }
+    },
+    "error": {
+      "invalid_code": "Tap rejected the code. Check it, or start again for a new one.",
+      "two_factor": "Tap asks for another login step, which isn't supported.",
+      "invalid_app_key": "Tap rejected the request. Check the app key.",
+      "cannot_connect": "Could not reach Tap, or it gave an unexpected answer. See the log."
+    },
+    "abort": {
+      "already_configured": "This account is already set up.",
+      "reauth_successful": "You are logged in again.",
+      "wrong_account": "This is a different Tap account."
+    }
+  },
+  "entity": {
+    "select": {
+      "period": {
+        "name": "Period",
+        "state": {
+          "last_7_days": "Last 7 days",
+          "last_30_days": "Last 30 days",
+          "last_90_days": "Last 90 days",
+          "this_month": "This month",
+          "last_month": "Last month"
+        }
+      }
+    },
+    "sensor": {
+      "last_session_energy": {
+        "name": "Last session energy"
+      },
+      "last_session_cost": {
+        "name": "Last session cost"
+      },
+      "last_session_price": {
+        "name": "Last session price"
+      },
+      "last_session_duration": {
+        "name": "Last session duration"
+      },
+      "last_session_start": {
+        "name": "Last session start"
+      },
+      "last_session_end": {
+        "name": "Last session end"
+      },
+      "last_session_location": {
+        "name": "Last session location"
+      },
+      "last_session_operator": {
+        "name": "Last session operator"
+      },
+      "month_energy": {
+        "name": "Energy this month"
+      },
+      "month_cost": {
+        "name": "Cost this month"
+      },
+      "month_sessions": {
+        "name": "Sessions this month"
+      },
+      "month_price": {
+        "name": "Average price this month"
+      },
+      "total_energy": {
+        "name": "Total energy"
+      },
+      "total_cost": {
+        "name": "Total cost"
+      }
+    }
+  }
+}

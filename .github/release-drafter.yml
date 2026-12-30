@@ -1,0 +1,66 @@
+---
+name-template: '$RESOLVED_VERSION'
+tag-template: '$RESOLVED_VERSION'
+change-template: '- $CHANGE_TITLE ($CHANGE_REFERENCE) $CHANGE_AUTHORS'
+sort-direction: ascending
+
+categories:
+  - type: pre-exclude
+    when:
+      label: 'skip-changelog'
+
+  - title: "🚨 Breaking changes"
+    when:
+      label: "breaking-change"
+  - title: "✨ New features"
+    when:
+      label: "new-feature"
+  - title: "🐛 Bug fixes"
+    when:
+      label: "bugfix"
+  - title: "🚀 Enhancements"
+    when:
+      labels:
+        - "enhancement"
+        - "refactor"
+        - "performance"
+  - title: "🧰 Maintenance"
+    when:
+      labels:
+        - "maintenance"
+        - "ci"
+        - "security"
+  - title: "📚 Documentation"
+    when:
+      label: "documentation"
+  - title: "⬆️ Dependency updates"
+    collapse-after: 1
+    when:
+      label: "dependencies"
+
+  - type: version-resolver
+    semver-increment: major
+    when:
+      label: "breaking-change"
+  # Dependabot adds "major" and "minor" for the version of the dependency, not ours.
+  - type: version-resolver
+    semver-increment: patch
+    exclusive: true
+    when:
+      label: "dependencies"
+  - type: version-resolver
+    semver-increment: major
+    when:
+      label: "major"
+  - type: version-resolver
+    semver-increment: minor
+    when:
+      labels:
+        - "minor"
+        - "new-feature"
+  - type: version-resolver
+    semver-increment: patch
+
+template: |
+  ## What’s changed
+  $CHANGES

@@ -1,0 +1,14 @@
+{
+  "domain": "tap_electric",
+  "name": "Tap Electric",
+  "categories": ["energy.meters_monitoring"],
+  "codeowners": ["@casdr"],
+  "config_flow": true,
+  "documentation": "https://github.com/casdr/ha-tap-electric",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/casdr/ha-tap-electric/issues",
+  "loggers": ["custom_components.tap_electric"],
+  "requirements": [],
+  "version": "0.2.0"
+}

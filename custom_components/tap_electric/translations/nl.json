@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Inloggen bij Tap Electric",
+        "description": "Tap stuurt een inlogcode naar het e-mailadres dat je in de Tap-app gebruikt.",
+        "data": {
+          "email": "E-mailadres",
+          "app_key": "App-sleutel"
+        },
+        "data_description": {
+          "app_key": "De vaste sleutel van de Tap-app. Zie de README."
+        }
+      },
+      "code": {
+        "title": "Vul de inlogcode in",
+        "description": "Tap heeft een code gestuurd naar {email}. Dat kan een minuut duren.",
+        "data": {
+          "code": "Code"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Opnieuw inloggen bij Tap Electric",
+        "description": "Tap accepteert de login van {email} niet meer. Ga verder om een nieuwe code per e-mail te krijgen.",
+        "data": {
+          "app_key": "App-sleutel"
+        },
+        "data_description": {
+          "app_key": "De vaste sleutel van de Tap-app. Zie de README."
+        }
+      }
+    },
+    "error": {
+      "invalid_code": "Tap weigerde de code. Controleer hem, of begin opnieuw voor een nieuwe.",
+      "two_factor": "Tap vraagt om een extra inlogstap en dat wordt niet ondersteund.",
+      "invalid_app_key": "Tap weigerde het verzoek. Controleer de app-sleutel.",
+      "cannot_connect": "Tap is niet bereikbaar of gaf een onverwacht antwoord. Zie het logboek."
+    },
+    "abort": {
+      "already_configured": "Dit account is al ingesteld.",
+      "reauth_successful": "Je bent weer ingelogd.",
+      "wrong_account": "Dit is een ander Tap-account."
+    }
+  },
+  "entity": {
+    "select": {
+      "period": {
+        "name": "Periode",
+        "state": {
+          "last_7_days": "Laatste 7 dagen",
+          "last_30_days": "Laatste 30 dagen",
+          "last_90_days": "Laatste 90 dagen",
+          "this_month": "Deze maand",
+          "last_month": "Vorige maand"
+        }
+      }
+    },
+    "sensor": {
+      "last_session_energy": {
+        "name": "Laatste sessie energie"
+      },
+      "last_session_cost": {
+        "name": "Laatste sessie kosten"
+      },
+      "last_session_price": {
+        "name": "Laatste sessie prijs"
+      },
+      "last_session_duration": {
+        "name": "Laatste sessie duur"
+      },
+      "last_session_start": {
+        "name": "Laatste sessie start"
+      },
+      "last_session_end": {
+        "name": "Laatste sessie einde"
+      },
+      "last_session_location": {
+        "name": "Laatste sessie locatie"
+      },
+      "last_session_operator": {
+        "name": "Laatste sessie exploitant"
+      },
+      "month_energy": {
+        "name": "Energie deze maand"
+      },
+      "month_cost": {
+        "name": "Kosten deze maand"
+      },
+      "month_sessions": {
+        "name": "Sessies deze maand"
+      },
+      "month_price": {
+        "name": "Gemiddelde prijs deze maand"
+      },
+      "total_energy": {
+        "name": "Totale energie"
+      },
+      "total_cost": {
+        "name": "Totale kosten"
+      }
+    }
+  }
+}
