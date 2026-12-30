@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from custom_components.tap_electric.diagnostics import (
+from custom_components.tap_electric_driver.diagnostics import (
     async_get_config_entry_diagnostics,
 )
 

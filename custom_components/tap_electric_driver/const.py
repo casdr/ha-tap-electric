@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 
-DOMAIN = "tap_electric"
+DOMAIN = "tap_electric_driver"
 
 CONF_APP_KEY = "app_key"
 CONF_REFRESH_TOKEN = "refresh_token"  # noqa: S105

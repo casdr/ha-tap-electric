@@ -20,8 +20,8 @@ repos:
         name: Check code for common misspellings
         language: system
         types: [text]
-        exclude: ^(uv\.lock$|custom_components/tap_electric/translations/|tests/fixtures/)
-        args: [--ignore-words=.codespell-ignore, --skip=./custom_components/tap_electric/translations]
+        exclude: ^(uv\.lock$|custom_components/tap_electric_driver/translations/|tests/fixtures/)
+        args: [--ignore-words=.codespell-ignore, --skip=./custom_components/tap_electric_driver/translations]
         entry: uv run codespell
       - id: mypy
         name: Static type checking using mypy

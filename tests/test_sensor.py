@@ -15,7 +15,7 @@ from pytest_homeassistant_custom_component.common import (
     async_fire_time_changed,
 )
 
-from custom_components.tap_electric.api import REFRESH_URL
+from custom_components.tap_electric_driver.api import REFRESH_URL
 
 from .conftest import (
     DECEMBER,
@@ -278,7 +278,7 @@ async def test_removing_the_account_deletes_the_sessions(
 ) -> None:
     aioclient_mock.get(INSIGHTS_URL, json=make_insights(DECEMBER))
     await _setup(hass, entry)
-    key = f"tap_electric.{entry.entry_id}"
+    key = f"tap_electric_driver.{entry.entry_id}"
     assert set(hass_storage[key]["data"]) == {"cs_1", "cs_2"}
     await hass.config_entries.async_remove(entry.entry_id)
     await hass.async_block_till_done()

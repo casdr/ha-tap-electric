@@ -42,7 +42,7 @@ that list.
 
 ### Manual
 
-Copy `custom_components/tap_electric` into your configuration's `custom_components`
+Copy `custom_components/tap_electric_driver` into your configuration's `custom_components`
 folder and restart Home Assistant.
 
 ## Configuration

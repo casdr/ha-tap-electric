@@ -13,8 +13,12 @@ import pytest
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.data_entry_flow import FlowResultType
 
-from custom_components.tap_electric.api import API_BASE_URL, REFRESH_URL, SIGN_IN_URL
-from custom_components.tap_electric.const import DOMAIN
+from custom_components.tap_electric_driver.api import (
+    API_BASE_URL,
+    REFRESH_URL,
+    SIGN_IN_URL,
+)
+from custom_components.tap_electric_driver.const import DOMAIN
 
 from .conftest import DECEMBER, INSIGHTS_URL, make_insights
 

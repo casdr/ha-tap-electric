@@ -59,6 +59,6 @@ jobs:
       - name: Run pytest with coverage
         run: >-
           uv run pytest
-          --cov=custom_components.tap_electric
+          --cov=custom_components.tap_electric_driver
           --cov-report=term-missing
           --cov-fail-under=70

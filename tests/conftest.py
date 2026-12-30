@@ -9,8 +9,8 @@ from typing import TYPE_CHECKING, Any
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.tap_electric.api import API_BASE_URL, REFRESH_URL
-from custom_components.tap_electric.const import DOMAIN
+from custom_components.tap_electric_driver.api import API_BASE_URL, REFRESH_URL
+from custom_components.tap_electric_driver.const import DOMAIN
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
