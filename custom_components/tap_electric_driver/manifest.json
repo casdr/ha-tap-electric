@@ -10,5 +10,5 @@
   "issue_tracker": "https://github.com/casdr/ha-tap-electric/issues",
   "loggers": ["custom_components.tap_electric_driver"],
   "requirements": [],
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

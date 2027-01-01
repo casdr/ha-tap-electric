@@ -14,10 +14,21 @@ This integration is not made or supported by Tap Electric.
 
 | Entity | What it shows |
 | --- | --- |
+| **Current session** (sensors) | Energy, cost, power, start and location while a session is running |
 | **Last session** (sensors) | Energy, cost, price per kWh, duration, start, end, location and operator |
 | **This month** (sensors) | Energy, cost, number of sessions and average price |
 | **Total** (sensors) | Energy and cost of every session the integration has seen |
 | **Period** (select) | The period of the session list, see below |
+
+### Current session
+
+These sensors are unknown when no session is running. The integration checks Tap every 15
+minutes, and every 3 minutes during a session. A new session can therefore take 15 minutes
+to show up.
+
+Tap doesn't report the power. The integration calculates it from the increase in energy,
+so it appears after the first increase and is an average over about 15 minutes. It drops to
+0 when the energy hasn't increased for 10 minutes.
 
 ### Session list
 
@@ -57,9 +68,9 @@ code.
 
 ## Known limitations
 
-- A session shows up when Tap reports it as finished, checked every 15 minutes. In the
-  energy dashboard all its energy lands in that hour.
-- Whether a running session is visible hasn't been checked yet.
+- The last session, the session list and the totals only include a session once it has
+  ended. With the total energy in the energy dashboard, all its energy lands in that hour.
+- This month's sensors include the running session, because Tap's own totals do.
 - Costs in a currency other than the main one aren't added up.
 
 ## Development

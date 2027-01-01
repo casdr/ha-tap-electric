@@ -4,6 +4,8 @@
       "period": { "default": "mdi:calendar-range" }
     },
     "sensor": {
+      "current_session_energy": { "default": "mdi:ev-station" },
+      "current_session_location": { "default": "mdi:map-marker" },
       "last_session_energy": { "default": "mdi:ev-station" },
       "last_session_price": { "default": "mdi:cash" },
       "last_session_location": { "default": "mdi:map-marker" },

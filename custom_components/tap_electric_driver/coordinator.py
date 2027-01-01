@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, TypedDict
 
 from homeassistant.config_entries import ConfigEntry
@@ -24,12 +24,14 @@ from .api import (
     TapUnauthorizedError,
 )
 from .const import (
+    CHARGING_UPDATE_INTERVAL,
     CONF_APP_KEY,
     CONF_REFRESH_TOKEN,
     DOMAIN,
     STORAGE_VERSION,
     UPDATE_INTERVAL,
 )
+from .power import PowerEstimator
 
 if TYPE_CHECKING:
     from datetime import datetime
@@ -56,6 +58,7 @@ class TapData:
 
     currency: str
     last_session: Session | None
+    current_session: Session | None
     month_start: datetime
     month_energy: float
     month_cost: float
@@ -64,6 +67,7 @@ class TapData:
     total_cost: float
     sessions: list[Session]
     months: list[Month]
+    current_power: float | None = None
 
 
 def session_store(hass: HomeAssistant, entry: ConfigEntry) -> SessionStore:
@@ -95,6 +99,7 @@ class TapCoordinator(DataUpdateCoordinator[TapData]):
         # every month.
         self._store = session_store(hass, entry)
         self._seen: dict[str, StoredSession] = {}
+        self._power = PowerEstimator()
 
     async def _async_setup(self) -> None:
         self._seen = await self._store.async_load() or {}
@@ -107,8 +112,13 @@ class TapCoordinator(DataUpdateCoordinator[TapData]):
         except TapError as err:
             raise UpdateFailed(str(err)) from err
         await self._async_remember(insights.sessions)
-        return build_data(
-            insights, self._seen, self.hass.config.currency, dt_util.now()
+        now = dt_util.now()
+        data = build_data(insights, self._seen, self.hass.config.currency, now)
+        self.update_interval = (
+            CHARGING_UPDATE_INTERVAL if data.current_session else UPDATE_INTERVAL
+        )
+        return replace(
+            data, current_power=self._power.update(data.current_session, now)
         )
 
     async def _async_remember(self, sessions: list[Session]) -> None:
@@ -128,6 +138,19 @@ class TapCoordinator(DataUpdateCoordinator[TapData]):
             self.config_entry,
             data={**self.config_entry.data, CONF_REFRESH_TOKEN: refresh_token},
         )
+
+
+def find_current_session(sessions: list[Session]) -> Session | None:
+    """Return the running session, or the newest one when there are several."""
+    return max(
+        (
+            session
+            for session in sessions
+            if session.started_at is not None and session.ended_at is None
+        ),
+        key=lambda session: session.started_at,  # type: ignore[arg-type, return-value]
+        default=None,
+    )
 
 
 def build_data(
@@ -159,6 +182,7 @@ def build_data(
     return TapData(
         currency=currency,
         last_session=last_session,
+        current_session=find_current_session(insights.sessions),
         month_start=now.replace(day=1, hour=0, minute=0, second=0, microsecond=0),
         month_energy=sum(month.energy_kwh for month in this_month),
         month_cost=sum(

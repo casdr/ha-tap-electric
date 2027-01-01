@@ -53,6 +53,7 @@ async def _poll(
     mocker: AiohttpClientMocker,
     body: Any = None,
     status: int = 200,
+    minutes: int = 16,
 ) -> None:
     """Replace Tap's answer and wait for the next poll."""
     mocker.clear_requests()
@@ -61,7 +62,7 @@ async def _poll(
         json={"id_token": "id", "refresh_token": "refresh-1", "expires_in": "3600"},
     )
     mocker.get(INSIGHTS_URL, json=body, status=status)
-    freezer.tick(timedelta(minutes=16))
+    freezer.tick(timedelta(minutes=minutes))
     async_fire_time_changed(hass)
     await hass.async_block_till_done(wait_background_tasks=True)
 
@@ -178,6 +179,56 @@ async def test_unfinished_session_counts_once_it_ends(
     )
     assert _state(hass, "total_energy") == "27.0"
     assert _state(hass, "total_cost") == "11.0"
+
+
+def _running(kwh: float, end: str | None = None) -> dict[str, Any]:
+    """Return an answer with a running session next to a finished one."""
+    session = make_session(
+        "cs_2",
+        end,
+        start_date_time="2026-12-15T11:30:00Z",
+        kwh=kwh,
+        current_cost_incl_vat_ct=round(kwh * 40),
+        final_cost_incl_vat_ct=None,
+    )
+    done = make_session("cs_1", "2026-12-05T10:00:00Z")
+    return make_insights(make_month("2026-12-01T00:00:00", [session, done]))
+
+
+@pytest.mark.usefixtures("mock_refresh")
+async def test_current_session(
+    hass: HomeAssistant,
+    entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    keys = ("energy", "cost", "power", "start", "location")
+    aioclient_mock.get(INSIGHTS_URL, json=_running(4.0))
+    await _setup(hass, entry)
+    assert [_state(hass, f"current_session_{key}") for key in keys] == [
+        "4.0",
+        "1.6",
+        "unknown",
+        "2026-12-15T11:30:00+00:00",
+        "Example Street 1, Utrecht",
+    ]
+
+    # The next poll comes sooner than without a running session.
+    await _poll(hass, freezer, aioclient_mock, _running(4.5), minutes=4)
+    assert _state(hass, "current_session_energy") == "4.5"
+    assert _state(hass, "current_session_cost") == "1.8"
+    assert float(_state(hass, "current_session_power")) == pytest.approx(7.5, rel=0.01)
+
+    ended = _running(5.0, end="2026-12-15T12:07:00Z")
+    await _poll(hass, freezer, aioclient_mock, ended, minutes=4)
+    assert {_state(hass, f"current_session_{key}") for key in keys} == {"unknown"}
+    assert _state(hass, "last_session_energy") == "5.0"
+
+    # Back to the normal pace.
+    await _poll(hass, freezer, aioclient_mock, _running(1.0), minutes=4)
+    assert _state(hass, "current_session_energy") == "unknown"
+    await _poll(hass, freezer, aioclient_mock, _running(1.0), minutes=12)
+    assert _state(hass, "current_session_energy") == "1.0"
 
 
 @pytest.mark.usefixtures("mock_refresh")

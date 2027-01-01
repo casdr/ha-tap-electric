@@ -61,6 +61,7 @@ class Session:
     ended_at: datetime | None
     energy_kwh: float | None
     cost: float | None
+    running_cost: float | None
     currency: str
     operator: str | None
     address: str | None
@@ -287,6 +288,7 @@ def parse_insights(body: Any) -> Insights:
 
 def _parse_session(raw: dict[str, Any], currency: str) -> Session:
     cost_ct = raw.get("final_cost_incl_vat_ct")
+    running_cost_ct = raw.get("current_cost_incl_vat_ct")
     energy = raw.get("kwh")
     return Session(
         session_id=raw["id"],
@@ -294,6 +296,7 @@ def _parse_session(raw: dict[str, Any], currency: str) -> Session:
         ended_at=_parse_datetime(raw.get("end_date_time")),
         energy_kwh=None if energy is None else float(energy),
         cost=None if cost_ct is None else cost_ct / 100,
+        running_cost=None if running_cost_ct is None else running_cost_ct / 100,
         currency=raw.get("currency") or currency,
         operator=raw.get("operator"),
         address=raw.get("address"),

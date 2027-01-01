@@ -77,10 +77,16 @@ Google only accepts Tap's Firebase web key with `Referer: https://web.tapelectri
 On a session, `cost_per_kwh` is in hundredths of a cent (4221.65 is EUR 0.422). Calculate the price
 from cost and kWh instead.
 
+A running session, checked on 2027-01-01 during a charge:
+
+- It is in `/insights` without `end_date_time` and `final_cost_incl_vat_ct`. The start, address,
+  `kwh` and `current_cost_incl_vat_ct` are filled.
+- The month totals `total_sessions`, `total_kwh` and `total_cost_ct` include it.
+- `kwh` went up in steps of 0.54 about every 3 minutes, which matches a charging power of
+  10.8 kW.
+
 Still unknown:
 
-- Whether a running session shows up in `/insights`, and how often it updates. `pending_sessions`
-  and `current_cost_incl_vat_ct` suggest it might. Check during the next charge.
 - Where power and state of charge come from. The app has fields for them.
 - `/sessions/history/{id}` returns 405 on GET, so it is for changing something. Don't call it.
 

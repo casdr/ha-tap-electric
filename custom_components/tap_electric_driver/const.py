@@ -9,7 +9,8 @@ DOMAIN = "tap_electric_driver"
 CONF_APP_KEY = "app_key"
 CONF_REFRESH_TOKEN = "refresh_token"  # noqa: S105
 
-# /insights only holds finished sessions as far as we know, so polling faster is no use.
 UPDATE_INTERVAL = timedelta(minutes=15)
+# Tap updates a running session about every 3 minutes.
+CHARGING_UPDATE_INTERVAL = timedelta(minutes=3)
 
 STORAGE_VERSION = 1

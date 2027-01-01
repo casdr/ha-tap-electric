@@ -56,6 +56,21 @@
       }
     },
     "sensor": {
+      "current_session_energy": {
+        "name": "Current session energy"
+      },
+      "current_session_cost": {
+        "name": "Current session cost"
+      },
+      "current_session_power": {
+        "name": "Current session power"
+      },
+      "current_session_start": {
+        "name": "Current session start"
+      },
+      "current_session_location": {
+        "name": "Current session location"
+      },
       "last_session_energy": {
         "name": "Last session energy"
       },

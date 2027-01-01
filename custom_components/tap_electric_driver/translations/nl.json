@@ -56,6 +56,21 @@
       }
     },
     "sensor": {
+      "current_session_energy": {
+        "name": "Huidige sessie energie"
+      },
+      "current_session_cost": {
+        "name": "Huidige sessie kosten"
+      },
+      "current_session_power": {
+        "name": "Huidige sessie vermogen"
+      },
+      "current_session_start": {
+        "name": "Huidige sessie start"
+      },
+      "current_session_location": {
+        "name": "Huidige sessie locatie"
+      },
       "last_session_energy": {
         "name": "Laatste sessie energie"
       },

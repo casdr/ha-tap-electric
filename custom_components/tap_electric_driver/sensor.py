@@ -13,7 +13,7 @@ from homeassistant.components.sensor import (
     SensorEntityDescription,
     SensorStateClass,
 )
-from homeassistant.const import UnitOfEnergy, UnitOfTime
+from homeassistant.const import UnitOfEnergy, UnitOfPower, UnitOfTime
 
 from .entity import TapEntity
 
@@ -53,15 +53,52 @@ def _last(
     return lambda data: value(data.last_session) if data.last_session else None
 
 
+def _current(
+    value: Callable[[Session], StateType | datetime],
+) -> Callable[[TapData], StateType | datetime]:
+    return lambda data: value(data.current_session) if data.current_session else None
+
+
 def _duration(session: Session) -> float | None:
     if session.started_at is None or session.ended_at is None:
         return None
     return (session.ended_at - session.started_at).total_seconds() / 60
 
 
-# The last session has no state class: it is a one-off value, so statistics on it mean
-# nothing.
+# The energy and cost of one session have no state class: they are one-off values, so
+# statistics on them mean nothing.
 SENSORS = (
+    TapSensorDescription(
+        key="current_session_energy",
+        device_class=SensorDeviceClass.ENERGY,
+        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+        suggested_display_precision=1,
+        value=_current(lambda session: session.energy_kwh),
+    ),
+    TapSensorDescription(
+        key="current_session_cost",
+        device_class=SensorDeviceClass.MONETARY,
+        native_unit_of_measurement=CURRENCY,
+        suggested_display_precision=2,
+        value=_current(lambda session: session.running_cost),
+    ),
+    TapSensorDescription(
+        key="current_session_power",
+        device_class=SensorDeviceClass.POWER,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfPower.KILO_WATT,
+        suggested_display_precision=1,
+        value=lambda data: data.current_power,
+    ),
+    TapSensorDescription(
+        key="current_session_start",
+        device_class=SensorDeviceClass.TIMESTAMP,
+        value=_current(lambda session: session.started_at),
+    ),
+    TapSensorDescription(
+        key="current_session_location",
+        value=_current(lambda session: session.location),
+    ),
     TapSensorDescription(
         key="last_session_energy",
         device_class=SensorDeviceClass.ENERGY,
